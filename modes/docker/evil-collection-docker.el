@@ -80,7 +80,16 @@ this transient, so that pressing the key twice runs the action."
                    (docker-image-help docker-image-mark-dangling "D")
                    (docker-network-help docker-network-mark-dangling "D")
                    (docker-volume-help docker-volume-mark-dangling "D")))
-    (evil-collection-docker--set-transient-key help command key)))
+    (evil-collection-docker--set-transient-key help command key))
+  (pcase-dolist (`(,help ,ls)
+                 '((docker-compose-project-help docker-compose-project-ls)
+                   (docker-container-help docker-container-ls)
+                   (docker-context-help docker-context-ls)
+                   (docker-image-help docker-image-ls)
+                   (docker-network-help docker-network-ls)
+                   (docker-volume-help docker-volume-ls)))
+    (evil-collection-docker--set-transient-key ls "l" ";")
+    (evil-collection-docker--set-transient-key help ls ";")))
 
 (defun evil-collection-docker-setup ()
   "Set up `evil' bindings for `docker'."
