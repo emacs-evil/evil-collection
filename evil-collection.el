@@ -176,6 +176,7 @@ Used as a fallback when no explicit delay is specified for a mode in
     arc-mode
     atomic-chrome
     auto-package-update
+    ayebuff
     beginend
     bluetooth
     bm
