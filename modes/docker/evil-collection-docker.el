@@ -25,10 +25,10 @@
 (require 'docker nil t)
 (require 'evil-collection)
 
-(defconst evil-collection-docker-maps '(docker-container-mode-map
+(defconst evil-collection-docker-maps '(docker-compose-project-mode-map
+                                        docker-container-mode-map
 					docker-context-mode-map
                                         docker-image-mode-map
-                                        docker-machine-mode-map
                                         docker-network-mode-map
                                         docker-volume-mode-map))
 
@@ -84,19 +84,33 @@ this transient, so that pressing the key twice runs the action."
 
 (defun evil-collection-docker-setup ()
   "Set up `evil' bindings for `docker'."
+  (evil-collection-define-key 'normal 'docker-compose-project-mode-map
+    ";"  'docker-compose-project-ls
+    "?"  'docker-compose-project-help
+    "L"  'docker-compose-logs
+    "N"  'docker-compose-unpause
+    "O"  'docker-compose-stop
+    "S"  'docker-compose-start
+    "T"  'docker-compose-restart
+    "W"  'docker-compose-down
+    "Z"  'docker-compose-pause)
+
   (evil-collection-bind 'docker-container-mode-map 'rename 'docker-container-rename-selection)
   (evil-collection-define-key 'normal 'docker-container-mode-map
     ";"  'docker-container-ls
     "?"  'docker-container-help
     "C"  'docker-container-cp
     "D"  'docker-container-diff
+    "E"  'docker-container-exec
     "I"  'docker-container-inspect
     "L"  'docker-container-logs
+    "N"  'docker-container-unpause
     "O"  'docker-container-stop
     "P"  'docker-container-pause
     "S"  'docker-container-start
     "a"  'docker-container-attach
     "b"  'docker-container-shells
+    "e"  'docker-container-mark-exited
     "f"  'docker-container-open
     "r"  'docker-container-restart)
   (evil-collection-bind 'docker-container-mode-map
@@ -104,6 +118,7 @@ this transient, so that pressing the key twice runs the action."
                         'delete-2 'docker-container-kill)
 
   (evil-collection-define-key 'normal 'docker-context-mode-map
+    ";"  'docker-context-ls
     "?"  'docker-context-help
     "I"  'docker-context-inspect
     "X"  'docker-context-use)
@@ -112,8 +127,10 @@ this transient, so that pressing the key twice runs the action."
   (evil-collection-define-key 'normal 'docker-image-mode-map
     ";"  'docker-image-ls
     "?"  'docker-image-help
+    "B"  'docker-image-build
     "D"  'docker-image-mark-dangling
     "F"  'docker-image-pull
+    "H"  'docker-image-history
     "I"  'docker-image-inspect
     "P"  'docker-image-push
     "R"  'docker-image-run
