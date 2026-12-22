@@ -74,6 +74,8 @@
                         'prev-item 'image-previous-file
                         'next-section 'image-next-file
                         'prev-section 'image-previous-file
+                        'next-section-2 'image-next-file
+                        'prev-section-2 'image-previous-file
                         'quit 'quit-window
                         'quit-save 'quit-window
                         'quit-cancel 'evil-quit)
