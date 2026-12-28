@@ -48,6 +48,8 @@
                         'prev-item 'tide-find-previous-reference
                         'next-section 'tide-find-next-reference
                         'prev-section 'tide-find-previous-reference
+                        'next-section-2 'tide-find-next-reference
+                        'prev-section-2 'tide-find-previous-reference
                         'quit 'quit-window)
 
   (evil-collection-bind 'tide-project-errors-mode-map
@@ -56,6 +58,8 @@
                         'prev-item 'tide-find-previous-error
                         'next-section 'tide-find-next-error
                         'prev-section 'tide-find-previous-error
+                        'next-section-2 'tide-find-next-error
+                        'prev-section-2 'tide-find-previous-error
                         'quit 'quit-window))
 
 (provide 'evil-collection-tide)

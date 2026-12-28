@@ -52,7 +52,9 @@
                         'next-item 'vc-annotate-next-revision
                         'prev-item 'vc-annotate-prev-revision
                         'next-section 'vc-annotate-next-revision
-                        'prev-section 'vc-annotate-prev-revision))
+                        'prev-section 'vc-annotate-prev-revision
+                        'next-section-2 'vc-annotate-next-revision
+                        'prev-section-2 'vc-annotate-prev-revision))
 
 (provide 'evil-collection-vc-annotate)
 ;;; evil-collection-vc-annotate.el ends here

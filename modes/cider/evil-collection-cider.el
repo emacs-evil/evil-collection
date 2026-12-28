@@ -157,6 +157,8 @@ ex. \(cider-debug-mode-send-reply \":next\"\)"
                         'prev-item 'cider-repl-history-previous
                         'next-section 'cider-repl-history-forward
                         'prev-section 'cider-repl-history-previous
+                        'next-section-2 'cider-repl-history-forward
+                        'prev-section-2 'cider-repl-history-previous
                         'quit 'cider-repl-history-quit
                         'refresh 'cider-repl-history-update)
 
@@ -223,6 +225,8 @@ ex. \(cider-debug-mode-send-reply \":next\"\)"
                         'prev-item 'cider-stacktrace-previous-cause
                         'next-section 'cider-stacktrace-next-cause
                         'prev-section 'cider-stacktrace-previous-cause
+                        'next-section-2 'cider-stacktrace-next-cause
+                        'prev-section-2 'cider-stacktrace-previous-cause
                         'quit 'cider-popup-buffer-quit-function
                         'cycle-next 'cider-stacktrace-cycle-current-cause)
 

@@ -185,6 +185,8 @@
                         'prev-item 'ibuffer-backward-line
                         'next-section 'ibuffer-forward-filter-group
                         'prev-section 'ibuffer-backward-filter-group
+                        'next-section-2 'ibuffer-forward-filter-group
+                        'prev-section-2 'ibuffer-backward-filter-group
                         'quit 'quit-window
                         'quit-save 'quit-window
                         'quit-cancel 'quit-window))

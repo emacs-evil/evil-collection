@@ -153,6 +153,8 @@ Evil version of `sly-eval-print-last-expression' that accounts for
                         'prev-item 'sly-inspector-pop
                         'next-section 'sly-inspector-next
                         'prev-section 'sly-inspector-pop
+                        'next-section-2 'sly-inspector-next
+                        'prev-section-2 'sly-inspector-pop
                         'quit 'sly-inspector-quit
                         'find-definition 'sly-edit-definition
                         'lookup-doc 'sly-inspector-describe-inspectee
@@ -196,6 +198,8 @@ Evil version of `sly-eval-print-last-expression' that accounts for
                         'prev-item 'sly-xref-prev-line
                         'next-section 'sly-xref-next-line
                         'prev-section 'sly-xref-prev-line
+                        'next-section-2 'sly-xref-next-line
+                        'prev-section-2 'sly-xref-prev-line
                         'refresh 'sly-recompile-xref
                         'refresh-all 'sly-recompile-all-xrefs)
 
@@ -207,6 +211,8 @@ Evil version of `sly-eval-print-last-expression' that accounts for
                         'prev-item 'sly-mrepl-previous-prompt
                         'next-section 'sly-mrepl-next-prompt
                         'prev-section 'sly-mrepl-previous-prompt
+                        'next-section-2 'sly-mrepl-next-prompt
+                        'prev-section-2 'sly-mrepl-previous-prompt
                         'history-previous 'sly-mrepl-previous-input-or-button
                         'history-next     'sly-mrepl-next-input-or-button)
 

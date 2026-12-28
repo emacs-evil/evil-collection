@@ -130,6 +130,8 @@
                         'prev-item 'reftex-select-previous-heading
                         'next-section 'reftex-select-next-heading
                         'prev-section 'reftex-select-previous-heading
+                        'next-section-2 'reftex-select-next-heading
+                        'prev-section-2 'reftex-select-previous-heading
                         'quit 'reftex-select-quit
                         'quit-save 'reftex-select-quit
                         'quit-cancel 'evil-quit

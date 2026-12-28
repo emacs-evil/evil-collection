@@ -41,7 +41,9 @@
                         'next-item 'hackernews-next-item
                         'prev-item 'hackernews-previous-item
                         'next-section 'hackernews-next-item
-                        'prev-section 'hackernews-previous-item)
+                        'prev-section 'hackernews-previous-item
+                        'next-section-2 'hackernews-next-item
+                        'prev-section-2 'hackernews-previous-item)
   (evil-collection-define-key 'normal 'hackernews-mode-map
     "+" 'hackernews-load-more-stories
 

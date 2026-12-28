@@ -41,7 +41,9 @@
                         'next-item 'doc-view-next-page
                         'prev-item 'doc-view-previous-page
                         'next-section 'doc-view-next-page
-                        'prev-section 'doc-view-previous-page)
+                        'prev-section 'doc-view-previous-page
+                        'next-section-2 'doc-view-next-page
+                        'prev-section-2 'doc-view-previous-page)
   (evil-collection-define-key 'normal 'doc-view-mode-map
     [remap evil-next-line] 'doc-view-next-line-or-next-page
     [remap evil-previous-line] 'doc-view-previous-line-or-previous-page

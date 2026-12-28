@@ -116,6 +116,8 @@ appropriate in some cases like terminals."
                         'prev-item 'eshell-previous-prompt
                         'next-section 'eshell-next-prompt
                         'prev-section 'eshell-previous-prompt
+                        'next-section-2 'eshell-next-prompt
+                        'prev-section-2 'eshell-previous-prompt
                         'history-previous 'eshell-previous-matching-input-from-input
                         'history-next     'eshell-next-matching-input-from-input
                         'repl-submit 'eshell-send-input

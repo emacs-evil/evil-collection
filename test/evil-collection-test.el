@@ -354,4 +354,24 @@ funcalled because `(functionp \\='insert)' returns t."
     (should-not (evil-collection-bind-minor-mode
                  'demo 'evil-collection-theme-test--no-such-mode #'ignore))))
 
+(ert-deftest evil-collection-section-2-keys-in-built-in-modes ()
+  "Modes with one kind of section bind it to both [[ / ]] and C-k / C-j."
+  (dolist (entry '((comint comint-mode-map
+                           comint-next-prompt comint-previous-prompt)
+                   (ibuffer ibuffer-mode-map
+                            ibuffer-forward-filter-group
+                            ibuffer-backward-filter-group)
+                   (tar-mode tar-mode-map tar-next-line tar-previous-line)
+                   (vc-dir vc-dir-mode-map
+                           vc-dir-next-directory vc-dir-previous-directory)))
+    (cl-destructuring-bind (mode map next prev) entry
+      (require mode)
+      (evil-collection-require mode)
+      (funcall (intern (format "evil-collection-%s-setup" mode)))
+      (let ((aux (evil-get-auxiliary-keymap (symbol-value map) 'normal)))
+        (should (eq next (lookup-key aux (kbd "]]"))))
+        (should (eq prev (lookup-key aux (kbd "[["))))
+        (should (eq next (lookup-key aux (kbd "C-j"))))
+        (should (eq prev (lookup-key aux (kbd "C-k"))))))))
+
 ;;; evil-collection-test.el ends here

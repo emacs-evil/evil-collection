@@ -141,6 +141,8 @@ The return value is the yanked text."
                         'prev-item 'emms-browser-prev-non-track
                         'next-section 'emms-browser-next-non-track
                         'prev-section 'emms-browser-prev-non-track
+                        'next-section-2 'emms-browser-next-non-track
+                        'prev-section-2 'emms-browser-prev-non-track
                         'section-toggle 'emms-browser-toggle-subitems-recursively
                         'section-toggle-all 'emms-browser-toggle-subitems-recursively)
 

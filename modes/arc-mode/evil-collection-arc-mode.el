@@ -63,6 +63,8 @@
                         'prev-item 'archive-previous-line
                         'next-section 'archive-next-line
                         'prev-section 'archive-previous-line
+                        'next-section-2 'archive-next-line
+                        'prev-section-2 'archive-previous-line
                         'quit 'quit-window
                         'refresh 'revert-buffer))
 

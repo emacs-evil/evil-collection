@@ -41,7 +41,9 @@
                         'next-item 'nov-next-document
                         'prev-item 'nov-previous-document
                         'next-section 'nov-next-document
-                        'prev-section 'nov-previous-document)
+                        'prev-section 'nov-previous-document
+                        'next-section-2 'nov-next-document
+                        'prev-section-2 'nov-previous-document)
   (evil-collection-define-key 'normal 'nov-mode-map
     "s" 'nov-view-source
     "S" 'nov-view-content-source

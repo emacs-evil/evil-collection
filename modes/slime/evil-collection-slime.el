@@ -145,6 +145,8 @@
                         'prev-item 'slime-inspector-pop
                         'next-section 'slime-inspector-next
                         'prev-section 'slime-inspector-pop
+                        'next-section-2 'slime-inspector-next
+                        'prev-section-2 'slime-inspector-pop
                         'quit 'slime-inspector-quit
                         'lookup-doc 'slime-inspector-describe
                         'refresh 'slime-inspector-reinspect
@@ -181,6 +183,8 @@
                         'prev-item 'slime-xref-prev-line
                         'next-section 'slime-xref-next-line
                         'prev-section 'slime-xref-prev-line
+                        'next-section-2 'slime-xref-next-line
+                        'prev-section-2 'slime-xref-prev-line
                         'refresh 'slime-recompile-xref
                         'refresh-all 'slime-recompile-all-xrefs)
 
@@ -192,6 +196,8 @@
                         'prev-item 'slime-repl-previous-prompt
                         'next-section 'slime-repl-next-prompt
                         'prev-section 'slime-repl-previous-prompt
+                        'next-section-2 'slime-repl-next-prompt
+                        'prev-section-2 'slime-repl-previous-prompt
                         'history-previous 'slime-repl-previous-input
                         'history-next     'slime-repl-next-input)
 

@@ -63,6 +63,8 @@
                         'prev-item 'monky-goto-previous-section
                         'next-section 'monky-goto-next-section
                         'prev-section 'monky-goto-previous-section
+                        'next-section-2 'monky-goto-next-section
+                        'prev-section-2 'monky-goto-previous-section
                         'quit 'monky-quit-window
                         'refresh 'monky-refresh
                         'section-toggle 'monky-toggle-section)

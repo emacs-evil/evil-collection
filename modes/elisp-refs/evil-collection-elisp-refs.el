@@ -44,6 +44,8 @@
                         'prev-item 'elisp-refs-prev-match
                         'next-section 'elisp-refs-next-match
                         'prev-section 'elisp-refs-prev-match
+                        'next-section-2 'elisp-refs-next-match
+                        'prev-section-2 'elisp-refs-prev-match
                         'quit 'kill-current-buffer))
 
 (provide 'evil-collection-elisp-refs)

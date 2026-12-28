@@ -26,7 +26,9 @@
                         'next-item #'hyrolo-to-next-loc
                         'prev-item #'hyrolo-to-previous-loc
                         'next-section #'hyrolo-to-next-loc
-                        'prev-section #'hyrolo-to-previous-loc)
+                        'prev-section #'hyrolo-to-previous-loc
+                        'next-section-2 #'hyrolo-to-next-loc
+                        'prev-section-2 #'hyrolo-to-previous-loc)
   (evil-set-initial-state 'hyrolo-mode 'normal))
 
 (provide 'evil-collection-hyrolo)

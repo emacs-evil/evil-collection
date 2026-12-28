@@ -45,6 +45,8 @@
                         'prev-item 'log-view-msg-prev
                         'next-section 'log-view-msg-next
                         'prev-section 'log-view-msg-prev
+                        'next-section-2 'log-view-msg-next
+                        'prev-section-2 'log-view-msg-prev
                         'section-toggle 'log-view-toggle-entry-display))
 
 (provide 'evil-collection-vc-git)

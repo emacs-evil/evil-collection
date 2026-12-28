@@ -65,6 +65,8 @@
                         'prev-item 'tar-previous-line
                         'next-section 'tar-next-line
                         'prev-section 'tar-previous-line
+                        'next-section-2 'tar-next-line
+                        'prev-section-2 'tar-previous-line
                         'quit 'quit-window
                         'refresh 'revert-buffer))
 

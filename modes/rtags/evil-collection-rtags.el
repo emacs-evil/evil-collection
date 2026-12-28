@@ -81,6 +81,8 @@
                         'prev-item 'rtags-dependency-tree-previous-level
                         'next-section 'rtags-dependency-tree-next-level
                         'prev-section 'rtags-dependency-tree-previous-level
+                        'next-section-2 'rtags-dependency-tree-next-level
+                        'prev-section-2 'rtags-dependency-tree-previous-level
                         'quit 'rtags-call-bury-or-delete
                         'find-file 'rtags-dependency-tree-find-path
                         'delete 'rtags-select-and-remove-rtags-buffer
@@ -104,6 +106,8 @@
                         'prev-item 'rtags-references-tree-previous-level
                         'next-section 'rtags-references-tree-next-level
                         'prev-section 'rtags-references-tree-previous-level
+                        'next-section-2 'rtags-references-tree-next-level
+                        'prev-section-2 'rtags-references-tree-previous-level
                         'quit 'rtags-call-bury-or-delete
                         'delete 'rtags-select-and-remove-rtags-buffer
                         'delete-2 'rtags-select-and-remove-rtags-buffer)

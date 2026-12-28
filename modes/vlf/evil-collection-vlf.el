@@ -60,6 +60,8 @@
                         'prev-item 'vlf-prev-batch
                         'next-section 'vlf-next-batch
                         'prev-section 'vlf-prev-batch
+                        'next-section-2 'vlf-next-batch
+                        'prev-section-2 'vlf-prev-batch
                         'refresh 'vlf-revert
                         'jump 'vlf-jump-to-chunk)
 

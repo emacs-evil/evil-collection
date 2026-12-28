@@ -67,7 +67,9 @@
                         'next-item 'prodigy-next-with-status
                         'prev-item 'prodigy-prev-with-status
                         'next-section 'prodigy-next-with-status
-                        'prev-section 'prodigy-prev-with-status)
+                        'prev-section 'prodigy-prev-with-status
+                        'next-section-2 'prodigy-next-with-status
+                        'prev-section-2 'prodigy-prev-with-status)
 
   (evil-collection-define-key 'normal 'prodigy-view-mode-map
     "s" 'prodigy-start

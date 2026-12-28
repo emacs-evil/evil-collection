@@ -47,6 +47,8 @@
                         'prev-item 'flycheck-error-list-previous-error
                         'next-section 'flycheck-error-list-next-error
                         'prev-section 'flycheck-error-list-previous-error
+                        'next-section-2 'flycheck-error-list-next-error
+                        'prev-section-2 'flycheck-error-list-previous-error
                         'quit 'quit-window
                         'refresh 'flycheck-error-list-check-source
                         'search-or-filter 'flycheck-error-list-set-filter))

@@ -68,6 +68,8 @@
                         'prev-item 'previous-error-no-select
                         'next-section 'next-error-no-select
                         'prev-section 'previous-error-no-select
+                        'next-section-2 'next-error-no-select
+                        'prev-section-2 'previous-error-no-select
                         'history-previous 'rg-back-history
                         'history-next     'rg-forward-history
                         'quit 'quit-window

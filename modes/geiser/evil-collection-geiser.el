@@ -92,7 +92,9 @@
                         'next-item 'geiser-repl-next-prompt
                         'prev-item 'geiser-repl-previous-prompt
                         'next-section 'geiser-repl-next-prompt
-                        'prev-section 'geiser-repl-previous-prompt)
+                        'prev-section 'geiser-repl-previous-prompt
+                        'next-section-2 'geiser-repl-next-prompt
+                        'prev-section-2 'geiser-repl-previous-prompt)
 
   (evil-collection-bind 'geiser-mode-map
                         'find-definition 'geiser-edit-symbol-at-point

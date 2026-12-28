@@ -50,7 +50,9 @@
                         'next-item 'evil-collection-mpc-move-down
                         'prev-item 'evil-collection-mpc-move-up
                         'next-section 'evil-collection-mpc-move-down
-                        'prev-section 'evil-collection-mpc-move-up)
+                        'prev-section 'evil-collection-mpc-move-up
+                        'next-section-2 'evil-collection-mpc-move-down
+                        'prev-section-2 'evil-collection-mpc-move-up)
   (evil-collection-define-key 'normal 'mpc-mode-map
     "T"                'mpc-stop
     "r"                'mpc-toggle-repeat
