@@ -46,7 +46,9 @@
                           'next-item 'flymake-goto-next-error
                           'prev-item 'flymake-goto-prev-error
                           'next-section 'flymake-goto-next-error
-                          'prev-section 'flymake-goto-prev-error)))
+                          'prev-section 'flymake-goto-prev-error
+                          'next-section-2 'flymake-goto-next-error
+                          'prev-section-2 'flymake-goto-prev-error)))
 
 (provide 'evil-collection-flymake)
 ;;; evil-collection-flymake.el ends here

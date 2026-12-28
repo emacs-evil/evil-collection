@@ -95,7 +95,9 @@
     "=" 'p4-delete-other-windows)
   (evil-collection-bind 'p4-filelog-mode-map
                         'next-section 'p4-goto-next-change
-                        'prev-section 'p4-goto-prev-change)
+                        'prev-section 'p4-goto-prev-change
+                        'next-section-2 'p4-goto-next-change
+                        'prev-section-2 'p4-goto-prev-change)
 
   (evil-collection-bind 'p4-diff-mode-map 'action 'p4-buffer-commands)
   (evil-collection-define-key 'normal 'p4-diff-mode-map
@@ -109,13 +111,17 @@
     "gb" 'p4-buffer-commands)
   (evil-collection-bind 'p4-diff-mode-map
                         'next-section 'diff-hunk-next
-                        'prev-section 'diff-hunk-prev)
+                        'prev-section 'diff-hunk-prev
+                        'next-section-2 'diff-hunk-next
+                        'prev-section-2 'diff-hunk-prev)
 
   (evil-collection-define-key 'normal 'p4-annotate-mode-map
     "L" 'p4-toggle-line-wrap)
   (evil-collection-bind 'p4-annotate-mode-map
                         'next-section 'p4-next-change-rev-line
-                        'prev-section 'p4-prev-change-rev-line))
+                        'prev-section 'p4-prev-change-rev-line
+                        'next-section-2 'p4-next-change-rev-line
+                        'prev-section-2 'p4-prev-change-rev-line))
 
 (provide 'evil-collection-p4)
 ;;; evil-collection-p4.el ends here

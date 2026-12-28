@@ -227,6 +227,8 @@ and exclude this helper and its DWIM wrapper to prevent recursion."
                         'prev-item 'agent-shell-viewport-previous-item
                         'next-section 'agent-shell-viewport-next-page
                         'prev-section 'agent-shell-viewport-previous-page
+                        'next-section-2 'agent-shell-viewport-next-page
+                        'prev-section-2 'agent-shell-viewport-previous-page
                         'quit 'bury-buffer)
 
   (when evil-collection-want-g-bindings

@@ -68,6 +68,8 @@
                         'prev-item 'indium-inspector-previous-reference
                         'next-section 'indium-inspector-next-reference
                         'prev-section 'indium-inspector-previous-reference
+                        'next-section-2 'indium-inspector-next-reference
+                        'prev-section-2 'indium-inspector-previous-reference
                         'quit 'quit-window
                         'refresh 'indium-inspector-refresh)
 
@@ -86,6 +88,8 @@
                         'prev-item 'indium-debugger-frames-previous-frame
                         'next-section 'indium-debugger-frames-next-frame
                         'prev-section 'indium-debugger-frames-previous-frame
+                        'next-section-2 'indium-debugger-frames-next-frame
+                        'prev-section-2 'indium-debugger-frames-previous-frame
                         'quit 'quit-window)
 
   (evil-collection-bind 'indium-interaction-mode-map
@@ -109,7 +113,9 @@
                         'next-item 'indium-repl-next-input
                         'prev-item 'indium-repl-previous-input
                         'next-section 'indium-repl-next-input
-                        'prev-section 'indium-repl-previous-input))
+                        'prev-section 'indium-repl-previous-input
+                        'next-section-2 'indium-repl-next-input
+                        'prev-section-2 'indium-repl-previous-input))
 
 (provide 'evil-collection-indium)
 ;;; evil-collection-indium.el ends here

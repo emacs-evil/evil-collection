@@ -48,7 +48,9 @@
                         'next-item 'log-edit-next-comment
                         'prev-item 'log-edit-previous-comment
                         'next-section 'log-edit-next-comment
-                        'prev-section 'log-edit-previous-comment))
+                        'prev-section 'log-edit-previous-comment
+                        'next-section-2 'log-edit-next-comment
+                        'prev-section-2 'log-edit-previous-comment))
 
 (provide 'evil-collection-log-edit)
 ;;; evil-collection-log-edit.el ends here

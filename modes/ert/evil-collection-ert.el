@@ -61,6 +61,8 @@
                         'prev-item 'ert-results-previous-test
                         'next-section 'ert-results-next-test
                         'prev-section 'ert-results-previous-test
+                        'next-section-2 'ert-results-next-test
+                        'prev-section-2 'ert-results-previous-test
                         'lookup-doc 'ert-results-describe-test-at-point
                         'describe-mode 'ert-results-describe-test-at-point
                         'refresh 'ert-results-rerun-all-tests

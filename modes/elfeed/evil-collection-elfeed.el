@@ -101,6 +101,8 @@
                         'prev-item 'elfeed-show-prev
                         'next-section 'elfeed-show-next
                         'prev-section 'elfeed-show-prev
+                        'next-section-2 'elfeed-show-next
+                        'prev-section-2 'elfeed-show-prev
                         'quit 'kill-current-buffer
                         'quit-save 'kill-current-buffer
                         'quit-cancel 'kill-current-buffer

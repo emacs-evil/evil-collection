@@ -186,6 +186,8 @@
                         'prev-item 'guix-build-log-previous-phase
                         'next-section 'guix-build-log-next-phase
                         'prev-section 'guix-build-log-previous-phase
+                        'next-section-2 'guix-build-log-next-phase
+                        'prev-section-2 'guix-build-log-previous-phase
                         'goto-repl 'guix-switch-to-repl
                         'refresh 'revert-buffer
                         'section-toggle 'guix-build-log-phase-toggle

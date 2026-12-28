@@ -88,6 +88,8 @@
                         'prev-item 'vundo-previous
                         'next-section 'vundo-next
                         'prev-section 'vundo-previous
+                        'next-section-2 'vundo-next
+                        'prev-section-2 'vundo-previous
                         'quit 'vundo-quit
                         'quit-save 'vundo-quit
                         'quit-cancel 'vundo-quit))

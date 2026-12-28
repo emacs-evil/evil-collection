@@ -47,6 +47,8 @@
                         'prev-item 'macrostep-prev-macro
                         'next-section 'macrostep-next-macro
                         'prev-section 'macrostep-prev-macro
+                        'next-section-2 'macrostep-next-macro
+                        'prev-section-2 'macrostep-prev-macro
                         'quit 'macrostep-collapse-all))
 
 (provide 'evil-collection-macrostep)

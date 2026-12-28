@@ -154,7 +154,9 @@ it is not appropriate in some cases like terminals."
                         'next-item 'term-next-prompt
                         'prev-item 'term-previous-prompt
                         'next-section 'term-next-prompt
-                        'prev-section 'term-previous-prompt)
+                        'prev-section 'term-previous-prompt
+                        'next-section-2 'term-next-prompt
+                        'prev-section-2 'term-previous-prompt)
 
   ;; https://github.com/emacs-evil/evil-collection/issues/235
   (with-eval-after-load 'multi-term

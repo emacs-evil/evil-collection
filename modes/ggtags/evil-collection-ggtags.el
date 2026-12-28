@@ -67,6 +67,8 @@
                         'prev-item 'ggtags-view-search-history-prev
                         'next-section 'ggtags-view-search-history-next
                         'prev-section 'ggtags-view-search-history-prev
+                        'next-section-2 'ggtags-view-search-history-next
+                        'prev-section-2 'ggtags-view-search-history-prev
                         'quit 'ggtags-kill-window
                         'refresh 'ggtags-view-search-history-update
                         'delete 'ggtags-view-search-history-kill
@@ -77,6 +79,8 @@
                         'prev-item 'previous-error-no-select
                         'next-section 'next-error-no-select
                         'prev-section 'previous-error-no-select
+                        'next-section-2 'next-error-no-select
+                        'prev-section-2 'previous-error-no-select
                         'quit 'ggtags-kill-window)
 
   (evil-collection-define-key 'normal 'ggtags-navigation-map

@@ -56,6 +56,8 @@
                         'prev-item 'org-present-prev
                         'next-section 'org-present-next
                         'prev-section 'org-present-prev
+                        'next-section-2 'org-present-next
+                        'prev-section-2 'org-present-prev
                         'quit 'org-present-quit
                         'quit-save 'org-present-quit
                         'quit-cancel 'org-present-quit))

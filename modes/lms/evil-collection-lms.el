@@ -321,6 +321,8 @@ The actions triggered by pressing keys refer to the track under cursor.
                         'prev-item 'lms-ui-playing-now-prev
                         'next-section 'lms-ui-playing-now-next
                         'prev-section 'lms-ui-playing-now-prev
+                        'next-section-2 'lms-ui-playing-now-next
+                        'prev-section-2 'lms-ui-playing-now-prev
                         'quit 'lms-ui-playing-now-quit
                         'describe-mode 'lms-ui-playing-now-help
                         'refresh 'lms-ui-playing-now-refresh
@@ -337,6 +339,8 @@ The actions triggered by pressing keys refer to the track under cursor.
                         'prev-item 'lms-ui-track-info-prev
                         'next-section 'lms-ui-track-info-next
                         'prev-section 'lms-ui-track-info-prev
+                        'next-section-2 'lms-ui-track-info-next
+                        'prev-section-2 'lms-ui-track-info-prev
                         'quit 'evil-collection-lms-ui-track-info-mode-quit
                         'describe-mode 'lms-ui-playing-now-help)
 

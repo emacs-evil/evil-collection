@@ -53,6 +53,8 @@
                         'prev-item 'compilation-previous-error
                         'next-section 'compilation-next-error
                         'prev-section 'compilation-previous-error
+                        'next-section-2 'compilation-next-error
+                        'prev-section-2 'compilation-previous-error
                         'refresh 'recompile))
 
 (provide 'evil-collection-ag)

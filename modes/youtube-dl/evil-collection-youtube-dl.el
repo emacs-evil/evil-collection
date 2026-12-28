@@ -56,6 +56,8 @@
                         'prev-item 'youtube-dl-list-priority-up
                         'next-section 'youtube-dl-list-priority-down
                         'prev-section 'youtube-dl-list-priority-up
+                        'next-section-2 'youtube-dl-list-priority-down
+                        'prev-section-2 'youtube-dl-list-priority-up
                         'describe-mode 'describe-mode
                         'refresh 'youtube-dl-list-redisplay))
 

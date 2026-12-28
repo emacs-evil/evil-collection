@@ -50,6 +50,8 @@
                         'prev-item 'deadgrep-backward
                         'next-section 'deadgrep-forward
                         'prev-section 'deadgrep-backward
+                        'next-section-2 'deadgrep-forward
+                        'prev-section-2 'deadgrep-backward
                         'quit 'quit-window
                         'quit-save 'quit-window
                         'quit-cancel 'evil-quit

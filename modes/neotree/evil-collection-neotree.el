@@ -92,6 +92,8 @@
                         'prev-item 'neotree-select-up-node
                         'next-section 'neotree-select-down-node
                         'prev-section 'neotree-select-up-node
+                        'next-section-2 'neotree-select-down-node
+                        'prev-section-2 'neotree-select-up-node
                         'quit 'neotree-hide
                         'quit-save 'quit-window
                         'quit-cancel 'quit-window

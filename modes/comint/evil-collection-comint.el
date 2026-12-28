@@ -48,6 +48,8 @@
                         'prev-item #'comint-previous-prompt
                         'next-section #'comint-next-prompt
                         'prev-section #'comint-previous-prompt
+                        'next-section-2 #'comint-next-prompt
+                        'prev-section-2 #'comint-previous-prompt
                         'history-previous #'comint-previous-input
                         'history-next     #'comint-next-input)
 

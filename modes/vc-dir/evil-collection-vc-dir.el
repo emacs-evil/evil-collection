@@ -94,6 +94,8 @@
                         'prev-item 'vc-dir-previous-directory
                         'next-section 'vc-dir-next-directory
                         'prev-section 'vc-dir-previous-directory
+                        'next-section-2 'vc-dir-next-directory
+                        'prev-section-2 'vc-dir-previous-directory
                         'action 'vc-dir-find-file
                         'action-other 'vc-dir-find-file-other-window
                         'action-stay 'vc-dir-display-file

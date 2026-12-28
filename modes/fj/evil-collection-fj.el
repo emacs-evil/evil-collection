@@ -109,7 +109,9 @@
                         'next-item 'fj-item-next
                         'prev-item 'fj-item-prev
                         'next-section 'fj-item-next
-                        'prev-section 'fj-item-prev)
+                        'prev-section 'fj-item-prev
+                        'next-section-2 'fj-item-next
+                        'prev-section-2 'fj-item-prev)
 
   (evil-collection-define-key 'normal 'fj-generic-tl-map
     "gb" 'fj-switch-to-buffer

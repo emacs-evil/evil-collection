@@ -104,6 +104,8 @@
   (evil-collection-bind 'alchemist-mode-map
                         'next-section 'alchemist-goto-jump-to-next-def-symbol
                         'prev-section 'alchemist-goto-jump-to-previous-def-symbol
+                        'next-section-2 'alchemist-goto-jump-to-next-def-symbol
+                        'prev-section-2 'alchemist-goto-jump-to-previous-def-symbol
                         'find-definition 'alchemist-goto-definition-at-point
                         'pop-definition 'alchemist-goto-jump-back
                         'lookup-doc 'alchemist-help-search-at-point

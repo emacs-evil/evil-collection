@@ -75,6 +75,8 @@
                         'prev-item 'p-search-prev-item
                         'next-section 'p-search-next-item
                         'prev-section 'p-search-prev-item
+                        'next-section-2 'p-search-next-item
+                        'prev-section-2 'p-search-prev-item
                         'quit 'p-search-quit
                         'refresh 'p-search-refresh-buffer
                         'refresh-all 'p-search-hard-refresh-buffer

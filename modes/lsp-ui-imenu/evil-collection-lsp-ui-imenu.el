@@ -43,7 +43,9 @@
                         'next-item 'lsp-ui-imenu--next-kind
                         'prev-item 'lsp-ui-imenu--prev-kind
                         'next-section 'lsp-ui-imenu--next-kind
-                        'prev-section 'lsp-ui-imenu--prev-kind))
+                        'prev-section 'lsp-ui-imenu--prev-kind
+                        'next-section-2 'lsp-ui-imenu--next-kind
+                        'prev-section-2 'lsp-ui-imenu--prev-kind))
 
 (provide 'evil-collection-lsp-ui-imenu)
 ;;; evil-collection-lsp-ui-imenu.el ends here

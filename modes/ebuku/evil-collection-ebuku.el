@@ -42,7 +42,9 @@
                         'quit 'quit-window
                         'refresh 'ebuku-refresh
                         'next-section 'ebuku-next-bookmark
-                        'prev-section 'ebuku-previous-bookmark)
+                        'prev-section 'ebuku-previous-bookmark
+                        'next-section-2 'ebuku-next-bookmark
+                        'prev-section-2 'ebuku-previous-bookmark)
   (evil-collection-define-key 'normal 'ebuku-mode-map
                               "a" 'ebuku-add-bookmark
                               "j" 'ebuku-next-bookmark

@@ -187,6 +187,8 @@ instead, which is useless and counterintuitive."
                         'prev-item 'pdf-view-previous-page-command
                         'next-section 'pdf-view-next-page-command
                         'prev-section 'pdf-view-previous-page-command
+                        'next-section-2 'pdf-view-next-page-command
+                        'prev-section-2 'pdf-view-previous-page-command
                         'quit 'quit-window
                         'quit-save 'quit-window
                         'quit-cancel 'kill-current-buffer
