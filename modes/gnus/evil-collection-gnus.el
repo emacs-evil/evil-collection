@@ -346,8 +346,8 @@ Note that there is no gnus-common-mode-map")
     "F"         'gnus-group-find-new-groups
     "X"         'gnus-group-expunge-group
     (kbd "SPC") 'gnus-group-read-group
-    "gu"        'gnus-group-unsubscribe-current-group
-    "gU"        'gnus-group-unsubscribe-group
+    "gu"        'gnus-group-toggle-subscription-at-point
+    "gU"        'gnus-group-toggle-subscription
     "gc"        'gnus-group-catchup-current
     "gC"        'gnus-group-catchup-current-all
     "ge"        'gnus-group-expire-articles

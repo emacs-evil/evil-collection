@@ -192,7 +192,7 @@ Evil version of `sly-eval-print-last-expression' that accounts for
     )
   (evil-collection-bind 'sly-xref-mode-map
                         'action 'sly-xref-goto
-                        'action-other 'sly-show-xref
+                        'action-other 'sly-xref-show
                         'action-stay 'sly-xref-show
                         'next-item 'sly-xref-next-line
                         'prev-item 'sly-xref-prev-line

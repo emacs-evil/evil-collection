@@ -69,7 +69,7 @@ To suppress this message you can set this variable to nil in your init.el file."
 
       (evil-collection-define-key
         state 'magit-commit-section-map
-        [remap magit-browse-thing] 'forge-browse-dwim)
+        [remap magit-browse-thing] 'forge-browse)
       (evil-collection-define-key
         state 'magit-remote-section-map
         [remap magit-browse-thing] 'forge-browse-remote)

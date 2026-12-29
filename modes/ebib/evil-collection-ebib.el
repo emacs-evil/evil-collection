@@ -58,13 +58,13 @@
   (evil-make-overriding-map ebib-entry-mode-map 'normal)
   (evil-collection-inhibit-insert-state 'ebib-entry-mode-map)
   (evil-collection-define-key 'normal 'ebib-entry-mode-map
-    "d" 'ebib-kill-field-contents
-    "D" 'ebib-delete-field-contents
+    "d" 'ebib-kill-current-field-contents
+    "D" 'ebib-delete-current-field-contents
     "gg" 'ebib-goto-first-field
     "G" 'ebib-goto-last-field
     "j" 'ebib-next-field
     "k" 'ebib-prev-field
-    "p" 'ebib-yank-field-contents
+    "p" 'ebib-yank-current-field-contents
     "y" 'ebib-copy-current-field-contents)
   (evil-collection-bind 'ebib-entry-mode-map
                         'next-item 'ebib-goto-next-set

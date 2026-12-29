@@ -26,7 +26,7 @@
    | Command                               | Original      | Evil                                         |
    |---------------------------------------+---------------+----------------------------------------------|
    | =cider-switch-to-last-clojure-buffer= | =C-c C-z=     | =gz=                                         |
-   | =cider-refresh=                       | =C-c M-n r=   | =gr=                                         |
+   | =cider-ns-refresh=                    | =C-c M-n r=   | =gr=                                         |
    | =cider-find-resource=                 | =C-c M-.=     | =gf=                                         |
    | =cider-doc=                           | =C-c C-d C-d= | =K=                                          |
    | =cider-find-var=                      | =M-.=         | =gd=  ([[#xref][†]])                                    |
@@ -37,16 +37,16 @@
    See the =repl-submit= theme binding (=normal= by default, or =insert=) for
    which state submits.
 
-** cider-repl-history-mode-map
+** cider-history-mode-map
 
    | Command                                | Original | Evil              |
    |----------------------------------------+----------+-------------------|
-   | =cider-repl-history-previous=          | =p=      | =C-k=, =gk=, =[[= |
-   | =cider-repl-history-forward=           | =n=      | =C-j=, =gj=, =]]= |
-   | =cider-repl-history-insert-and-quit=   | =RET=    | =RET=             |
-   | =cider-repl-history-update=            | =g=      | =gr=              |
-   | =cider-repl-history-quit=              | =q=      | =q=               |
-   | =cider-repl-history-undo-other-window= | =U=      | =u=               |
+   | =cider-history-previous=               | =p=      | =C-k=, =gk=, =[[= |
+   | =cider-history-forward=                | =n=      | =C-j=, =gj=, =]]= |
+   | =cider-history-insert-and-quit=        | =RET=    | =RET=             |
+   | =cider-history-update=                 | =g=      | =gr=              |
+   | =cider-history-quit=                   | =q=      | =q=               |
+   | =cider-history-undo-other-window=      | =U=      | =u=               |
 
 ** cider-test-report-mode-map
 

@@ -37,7 +37,7 @@
 
 (defconst evil-collection-cider-maps '(cider-mode-map
                                        cider-repl-mode-map
-                                       cider-repl-history-mode-map
+                                       cider-history-mode-map
                                        cider-test-report-mode-map
                                        cider-macroexpansion-mode-map
                                        cider-connections-buffer-mode-map))
@@ -136,7 +136,7 @@ ex. \(cider-debug-mode-send-reply \":next\"\)"
 
   ;; FIXME: goto-repl seems to get overwritten by `cider-switch-to-repl-buffer'.
   (evil-collection-bind 'cider-repl-mode-map
-                        'refresh 'cider-refresh
+                        'refresh 'cider-ns-refresh
                         'lookup-doc 'cider-doc
                         'goto-repl 'cider-switch-to-last-clojure-buffer
                         'find-file 'cider-find-resource
@@ -149,18 +149,18 @@ ex. \(cider-debug-mode-send-reply \":next\"\)"
                           'find-definition 'cider-find-var
                           'pop-definition 'cider-pop-back))
 
-  (evil-collection-define-key '(normal visual) 'cider-repl-history-mode-map
-    "u" 'cider-repl-history-undo-other-window)
-  (evil-collection-bind 'cider-repl-history-mode-map
-                        'action 'cider-repl-history-insert-and-quit
-                        'next-item 'cider-repl-history-forward
-                        'prev-item 'cider-repl-history-previous
-                        'next-section 'cider-repl-history-forward
-                        'prev-section 'cider-repl-history-previous
-                        'next-section-2 'cider-repl-history-forward
-                        'prev-section-2 'cider-repl-history-previous
-                        'quit 'cider-repl-history-quit
-                        'refresh 'cider-repl-history-update)
+  (evil-collection-define-key '(normal visual) 'cider-history-mode-map
+    "u" 'cider-history-undo-other-window)
+  (evil-collection-bind 'cider-history-mode-map
+                        'action 'cider-history-insert-and-quit
+                        'next-item 'cider-history-forward
+                        'prev-item 'cider-history-previous
+                        'next-section 'cider-history-forward
+                        'prev-section 'cider-history-previous
+                        'next-section-2 'cider-history-forward
+                        'prev-section-2 'cider-history-previous
+                        'quit 'cider-history-quit
+                        'refresh 'cider-history-update)
 
   (evil-collection-define-key 'normal 'cider-test-report-mode-map
     (kbd "C-c ,") 'cider-test-commands-map

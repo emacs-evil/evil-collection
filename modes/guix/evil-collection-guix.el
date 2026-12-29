@@ -57,7 +57,7 @@
 
         ;; filter
         "ss" 'bui-enable-filter
-        "sd" 'bui-disable-filter
+        "sd" 'bui-disable-filters
 
         ;; mark
         "m" 'bui-list-mark

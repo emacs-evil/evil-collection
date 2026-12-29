@@ -81,7 +81,7 @@
     "go" 'ivy-occur-dispatch
     "gc" 'ivy-occur-toggle-calling
 
-    "0" 'evil-digit-argument-or-evil-beginning-of-line)
+    "0" 'evil-beginning-of-line)
   (evil-collection-bind 'ivy-occur-grep-mode-map
                         'quit 'quit-window
                         'find-file 'ivy-occur-press
