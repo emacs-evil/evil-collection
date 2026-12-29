@@ -48,4 +48,4 @@
     | =ivy-occur-delete-candidate=               | =C-d=     | =D= (when =evil-want-C-d-scroll=)   |
     | =evil-scroll-down=                         | n/a       | =C-d= (when =evil-want-C-d-scroll=) |
     | =ivy-wgrep-change-to-wgrep-mode=           | =C-x C-q= | =i=, =C-x C-q=                      |
-    | =evil-digit-argument-or-beginning-of-line= | n/a       | =0=                                 |
+    | =evil-beginning-of-line=                   | n/a       | =0=                                 |

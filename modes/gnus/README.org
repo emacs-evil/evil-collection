@@ -185,8 +185,8 @@
     | =gnus-group-read-group=                  | =SPC=       | =SPC=      |
     | =gnus-group-get-new-news-this-group=     | =g=         | =gr=       |
     | =gnus-group-get-new-news=                | =g=         | =gR=       |
-    | =gnus-group-unsubscribe-current-group=   | =u=         | =gu=       |
-    | =gnus-group-unsubscribe-group=           | =U=         | =gU=       |
+    | =gnus-group-toggle-subscription-at-point= | =u=         | =gu=       |
+    | =gnus-group-toggle-subscription=         | =U=         | =gU=       |
     | =gnus-group-catchup-current=             | =c=         | =gc=       |
     | =gnus-group-catchup-current-all=         | =C=         | =gC=       |
     | =gnus-group-expire-articles=             | =C-c M-x=   | =ge=       |

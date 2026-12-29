@@ -40,7 +40,7 @@
   (evil-collection-bind 'leetcode--problems-mode-map
                         'action 'leetcode-show-current-problem
                         'quit 'quit-window
-                        'refresh 'leetcode-problems-refresh))
+                        'refresh 'leetcode-refresh))
 
 (provide 'evil-collection-leetcode)
 ;;; evil-collection-leetcode.el ends here

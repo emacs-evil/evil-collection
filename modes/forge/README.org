@@ -19,7 +19,7 @@
 
     | Command                                                 | Original | Evil                            |
     |---------------------------------------------------------+----------+---------------------------------|
-    | =forge-browse-dwim= / =forge-browse-remote= / =-branch= | n/a      | (remap of =magit-browse-thing=) |
+    | =forge-browse= / =forge-browse-remote= / =-branch=      | n/a      | (remap of =magit-browse-thing=) |
     | =forge-visit-topic=                                     | n/a      | =C-c C-v= (commit / branch)     |
 
 ** Transient extensions

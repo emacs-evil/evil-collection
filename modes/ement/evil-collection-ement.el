@@ -112,7 +112,7 @@
     (kbd "Rc") 'ement-create-room
     (kbd "Rj") 'ement-room-join
     (kbd "Rl") 'ement-room-leave
-    (kbd "RF") 'ement-room-forget
+    (kbd "RF") 'ement-forget-room
     (kbd "Rn") 'ement-room-set-display-name
     (kbd "Rs") 'ement-room-toggle-space
     ;; Send prefix bindings

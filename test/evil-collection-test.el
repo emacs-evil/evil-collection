@@ -374,4 +374,13 @@ funcalled because `(functionp \\='insert)' returns t."
         (should (eq next (lookup-key aux (kbd "C-j"))))
         (should (eq prev (lookup-key aux (kbd "C-k"))))))))
 
+(ert-deftest evil-collection-gnus-group-subscription-keys ()
+  "The subscription keys of Gnus run commands that exist."
+  (require 'gnus-group)
+  (evil-collection-require 'gnus)
+  (evil-collection-gnus-setup)
+  (let ((aux (evil-get-auxiliary-keymap gnus-group-mode-map 'normal)))
+    (should (commandp (lookup-key aux "gu")))
+    (should (commandp (lookup-key aux "gU")))))
+
 ;;; evil-collection-test.el ends here
