@@ -73,8 +73,10 @@ this transient, so that pressing the key twice runs the action."
      'docker-container-help 'docker-container-kill key))
   (evil-collection-docker--set-transient-key 'docker-container-diff "d" "D")
   (evil-collection-docker--set-transient-key 'docker-container-restart "R" "r")
+  (evil-collection-docker--set-transient-key 'docker-compose-restart "R" "r")
   (pcase-dolist (`(,help ,command ,key)
-                 '((docker-container-help docker-container-diff "D")
+                 '((docker-compose-project-help docker-compose-restart "r")
+                   (docker-container-help docker-container-diff "D")
                    (docker-container-help docker-container-restart "r")
                    (docker-container-help docker-container-rename-selection "R")
                    (docker-image-help docker-image-mark-dangling "D")
@@ -99,10 +101,10 @@ this transient, so that pressing the key twice runs the action."
     "L"  'docker-compose-logs
     "N"  'docker-compose-unpause
     "O"  'docker-compose-stop
+    "P"  'docker-compose-pause
     "S"  'docker-compose-start
-    "T"  'docker-compose-restart
     "W"  'docker-compose-down
-    "Z"  'docker-compose-pause)
+    "r"  'docker-compose-restart)
 
   (evil-collection-bind 'docker-container-mode-map 'rename 'docker-container-rename-selection)
   (evil-collection-define-key 'normal 'docker-container-mode-map
