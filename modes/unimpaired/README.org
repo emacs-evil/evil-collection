@@ -1,0 +1,54 @@
+* unimpaired
+
+  Evil port of [[https://github.com/tpope/vim-unimpaired][vim-unimpaired]]. The bindings are global; set
+  =evil-collection-want-unimpaired-p= to =nil= to leave them out.
+
+** Key bindings
+
+   | Command                                                   | Evil       |
+   |-----------------------------------------------------------+------------|
+   | =evil-prev-buffer=                                        | =[b=       |
+   | =evil-next-buffer=                                        | =]b=       |
+   | =evil-collection-unimpaired-move-text-up=                 | =[e=       |
+   | =evil-collection-unimpaired-move-text-down=               | =]e=       |
+   | =evil-collection-unimpaired-previous-error=               | =[l=, =[q= |
+   | =evil-collection-unimpaired-next-error=                   | =]l=, =]q= |
+   | =evil-collection-unimpaired-first-error=                  | =[L=, =[Q= |
+   | =evil-collection-unimpaired-last-error=                   | =]L=, =]Q= |
+   | =evil-collection-unimpaired-previous-SCM-conflict-marker= | =[n=       |
+   | =evil-collection-unimpaired-next-SCM-conflict-marker=     | =]n=       |
+   | =evil-collection-unimpaired-paste-above=                  | =[p=, =[P= |
+   | =evil-collection-unimpaired-paste-below=                  | =]p=, =]P= |
+   | =evil-collection-unimpaired-insert-newline-above=         | =[ SPC=    |
+   | =evil-collection-unimpaired-insert-newline-below=         | =] SPC=    |
+   | =evil-collection-unimpaired-url-encode=                   | =[u=       |
+   | =evil-collection-unimpaired-url-decode=                   | =]u=       |
+   | =evil-collection-unimpaired-b64-encode=                   | =[6=       |
+   | =evil-collection-unimpaired-b64-decode=                   | =]6=       |
+
+** Options
+
+   =[o= turns an option on, =]o= turns it off and =yo= toggles it. For example,
+   =yoc= toggles current line highlighting.
+
+   | Key | Option                    | Emacs equivalent                     |
+   |-----+---------------------------+--------------------------------------|
+   | =c= | Current line highlighting | =hl-line-mode=                       |
+   | =h= | Search highlighting       | =evil-ex-search-highlight-all=       |
+   | =l= | Visible whitespace        | =whitespace-mode=                    |
+   | =n= | Line numbers              | =display-line-numbers-mode=          |
+   | =r= | Relative line numbers     | =display-line-numbers-type=          |
+   | =s= | Spell checking            | =flyspell-mode=                      |
+   | =t= | Fill column indicator     | =display-fill-column-indicator-mode= |
+   | =w= | Line wrapping             | =truncate-lines=                     |
+
+   All of them apply to the current buffer, except for =h=, which is global. =h=
+   needs =evil-search-module= to be =evil-search=, because the =isearch= module
+   does not keep matches highlighted.
+
+   Set =evil-collection-unimpaired-wrap-with-visual-line-mode= to =t= to have
+   =w= turn on =visual-line-mode=, which wraps at words, whenever it turns
+   wrapping on.
+
+   vim-unimpaired's =b= (background), =d= (diff), =i= (ignorecase), =u=
+   (cursorcolumn), =v= (virtualedit) and =x= (crosshairs) are not implemented.

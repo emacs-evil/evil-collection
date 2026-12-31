@@ -827,6 +827,17 @@ Evil Collection for that mode. More arguments may be added in the future, so
 functions added to this hook should include a \"&rest _rest\" for forward
 compatibility.")
 
+(defun evil-collection--operator-prefix-map (map-sym key operator)
+  "Return the keymap that KEY is a prefix for in MAP-SYM after OPERATOR.
+Return nil if there is none."
+  (when-let* ((map (and (boundp map-sym) (symbol-value map-sym)))
+              (aux (and (keymapp map)
+                        (evil-get-auxiliary-keymap map 'operator)))
+              (evil-this-operator (or (key-binding (vector 'remap operator))
+                                      operator))
+              (def (lookup-key aux key)))
+    (and (keymapp def) def)))
+
 (defun evil-collection-define-operator-key (operator map-sym &rest bindings)
   "Define a key on a specific OPERATOR e.g. yank or delete.
 
@@ -837,7 +848,8 @@ For example, say one wants to bind \"yf\" to something but also wants to keep
 \"yy\".
 
 This function takes care of checking the whitelist/blacklist against the full
-binding.
+binding.  The state lists are checked for normal state, where the user types
+the binding; denying operator state also disables it.
 
 For example:
 \(evil-collection-define-operator-key \='yank
@@ -853,24 +865,33 @@ binding in `annalist' as so."
          (remap (if (eq operator 'yank) [remap evil-yank] [remap evil-delete]))
          (whitelist (mapcar #'kbd evil-collection-key-whitelist))
          (blacklist (mapcar #'kbd evil-collection-key-blacklist))
+         ;; Return a binding that is the value of FORM after OPERATOR, and
+         ;; undefined otherwise.
+         (when-operator
+          (lambda (form)
+            `(menu-item
+              ""
+              nil
+              :filter
+              (lambda (&optional _)
+                (when (or
+                       (eq evil-this-operator (key-binding ,remap))
+                       (memq evil-this-operator ,operators))
+                  ,form)))))
+         prefix-maps
          filtered-bindings)
     (while bindings
       (let* ((key (pop bindings))
+             (first-key (substring key 0 1))
              (key-with-prefix (concat prefix key))
              (def (pop bindings))
              (def-with-menu-item
-              `(menu-item
-                ""
-                nil
-                :filter
-                (lambda (&optional _)
-                  (when (or
-                         (eq evil-this-operator (key-binding ,remap))
-                         (memq evil-this-operator ,operators))
-                    (setq evil-inhibit-operator t)
-                    ',def)))))
-        (when (or (and whitelist (member key-with-prefix whitelist))
-                  (not (member key-with-prefix blacklist)))
+              (funcall when-operator
+                       `(progn (setq evil-inhibit-operator t) ',def))))
+        (when (and (evil-collection--filter-states 'normal)
+                   (not (memq 'operator evil-collection-state-denylist))
+                   (evil-collection--can-bind-key
+                    key-with-prefix whitelist blacklist))
           (when (featurep 'annalist)
             (annalist-record 'evil-collection 'keybindings
                              ;; Record the binding as if it was in 'normal mode
@@ -879,11 +900,27 @@ binding in `annalist' as so."
                              (list map-sym 'normal key-with-prefix def)
                              :local (or (eq map-sym 'local)
                                         (local-variable-p map-sym))))
-          ;; Use the original key declared when actually setting the binding.
-          (push key filtered-bindings)
-          ;; Use the definition attached to the menu-item when setting the
-          ;; binding.
-          (push def-with-menu-item filtered-bindings))))
+          (if (= (length key) 1)
+              (progn
+                ;; Use the original key declared when actually setting the
+                ;; binding.
+                (push key filtered-bindings)
+                ;; Use the definition attached to the menu-item when setting
+                ;; the binding.
+                (push def-with-menu-item filtered-bindings))
+            ;; A plain prefix would hide what other keymaps bind the first
+            ;; key to, for every operator, so make it conditional too.
+            (let ((prefix-map (cdr (assoc first-key prefix-maps))))
+              (unless prefix-map
+                (setq prefix-map
+                      (or (evil-collection--operator-prefix-map
+                           map-sym first-key (aref remap 1))
+                          (make-sparse-keymap)))
+                (push (cons first-key prefix-map) prefix-maps)
+                (push first-key filtered-bindings)
+                (push (funcall when-operator `',prefix-map)
+                      filtered-bindings))
+              (define-key prefix-map (substring key 1) def-with-menu-item))))))
     (setq filtered-bindings (nreverse filtered-bindings))
     (evil-collection--define-key 'operator map-sym filtered-bindings)))
 
