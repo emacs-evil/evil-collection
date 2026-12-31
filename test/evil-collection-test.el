@@ -374,4 +374,208 @@ funcalled because `(functionp \\='insert)' returns t."
         (should (eq next (lookup-key aux (kbd "C-j"))))
         (should (eq prev (lookup-key aux (kbd "C-k"))))))))
 
+(defvar evil-collection-test--operator-map nil)
+
+(defun evil-collection-test--bind-operator-key ()
+  "Bind \"yob\" in a new map and return its binding there, if any."
+  (setq evil-collection-test--operator-map (make-sparse-keymap))
+  (evil-collection-define-operator-key
+    'yank 'evil-collection-test--operator-map "ob" #'ignore)
+  (let ((aux (evil-get-auxiliary-keymap
+              evil-collection-test--operator-map 'operator))
+        (evil-this-operator 'evil-yank))
+    (and aux (functionp (lookup-key aux "ob")))))
+
+(ert-deftest evil-collection-define-operator-key-respects-key-lists ()
+  "Operator keys are checked like the keys of `evil-collection-define-key'."
+  (should (evil-collection-test--bind-operator-key))
+  (dolist (key '("yo" "yob"))
+    (let ((evil-collection-key-blacklist (list key)))
+      (should-not (evil-collection-test--bind-operator-key))
+      (let ((evil-collection-key-whitelist '("yob")))
+        (should (evil-collection-test--bind-operator-key)))))
+  (let ((evil-collection-key-blacklist '("yy")))
+    (should (evil-collection-test--bind-operator-key))))
+
+(ert-deftest evil-collection-define-operator-key-respects-state-lists ()
+  "Operator keys are not bound when their states are excluded."
+  (dolist (state '(normal operator))
+    (let ((evil-collection-state-denylist (list state)))
+      (should-not (evil-collection-test--bind-operator-key))))
+  (let ((evil-collection-state-passlist '(insert)))
+    (should-not (evil-collection-test--bind-operator-key)))
+  (let ((evil-collection-state-passlist '(normal)))
+    (should (evil-collection-test--bind-operator-key))))
+
+(ert-deftest evil-collection-define-operator-key-keeps-other-operators ()
+  "A multi-key binding for one operator does not hide keys of another."
+  (evil-collection-test--bind-operator-key)
+  (evil-collection-define-operator-key
+    'yank 'evil-collection-test--operator-map "oc" #'ignore "od" #'ignore)
+  (let ((aux (evil-get-auxiliary-keymap
+              evil-collection-test--operator-map 'operator)))
+    (let ((evil-this-operator 'evil-delete))
+      (should-not (lookup-key aux "o")))
+    (let ((evil-this-operator 'evil-yank)
+          (evil-inhibit-operator nil))
+      (should (keymapp (lookup-key aux "o")))
+      ;; Only a complete key cancels the operator.
+      (should-not evil-inhibit-operator)
+      ;; "ob" was bound by an earlier call.
+      (dolist (key '("ob" "oc" "od"))
+        (should (eq #'ignore (lookup-key aux key))))
+      (should evil-inhibit-operator))))
+
+;;; Unimpaired
+
+(defmacro evil-collection-test--with-unimpaired (&rest body)
+  "Run BODY in a normal state buffer with the unimpaired bindings."
+  (declare (indent 0) (debug t))
+  `(progn
+     (evil-collection-require 'unimpaired)
+     (evil-collection-unimpaired-setup)
+     (save-window-excursion
+       (with-temp-buffer
+         (switch-to-buffer (current-buffer))
+         (insert "one two\nthree four\n")
+         (goto-char (point-min))
+         (evil-local-mode 1)
+         (evil-collection-unimpaired-mode 1)
+         (evil-normal-state)
+         ,@body))))
+
+(ert-deftest evil-collection-unimpaired-option-keys ()
+  "\"[o\", \"]o\" and \"yo\" turn options on, off and over."
+  (evil-collection-test--with-unimpaired
+    (dolist (option `(("c" . ,(lambda () (bound-and-true-p hl-line-mode)))
+                      ("n" . ,(lambda () (eq display-line-numbers t)))
+                      ("r" . ,(lambda () (eq display-line-numbers 'relative)))
+                      ("t" . ,(lambda ()
+                                (bound-and-true-p
+                                 display-fill-column-indicator-mode)))
+                      ("w" . ,(lambda () (not truncate-lines)))))
+      (pcase-let ((`(,key . ,on-p) option))
+        (dolist (step '(("[o" . t) ("[o" . t) ("]o" . nil) ("]o" . nil)
+                        ("yo" . t) ("yo" . nil)))
+          (execute-kbd-macro (concat (car step) key))
+          (ert-info ((concat (car step) key))
+            (should (eq (cdr step) (and (funcall on-p) t)))
+            (should (evil-normal-state-p))))))))
+
+(ert-deftest evil-collection-unimpaired-toggle-keeps-operators ()
+  "\"yo\" yanks nothing, and other operators and motions are unaffected."
+  (evil-collection-test--with-unimpaired
+    (let ((kill-ring (list "old"))
+          (kill-ring-yank-pointer nil)
+          (interprogram-cut-function nil)
+          (interprogram-paste-function nil)
+          (text (buffer-string)))
+      (forward-char 2)
+      (execute-kbd-macro "yoc")
+      (should (equal kill-ring '("old")))
+      (should (equal (buffer-string) text))
+      (should (= (point) 3))
+      ;; "doc" and "coc" stay undefined.
+      (evil-operator-state)
+      (dolist (operator '(evil-delete evil-change))
+        (let ((evil-this-operator operator))
+          (should-not (key-binding "oc"))))
+      (evil-normal-state)
+      (goto-char (point-min))
+      (execute-kbd-macro "yw")
+      (should (equal (car kill-ring) "one "))
+      (execute-kbd-macro "yy")
+      (should (equal (substring-no-properties (car kill-ring)) "one two\n"))
+      (execute-kbd-macro "dw")
+      (should (equal (buffer-string) "two\nthree four\n")))))
+
+(ert-deftest evil-collection-unimpaired-relative-numbers-restore ()
+  "Turning relative numbers off brings back absolute ones if they were on."
+  (evil-collection-test--with-unimpaired
+    (execute-kbd-macro "[on")
+    (execute-kbd-macro "yor")
+    (should (eq display-line-numbers 'relative))
+    (execute-kbd-macro "yor")
+    (should (eq display-line-numbers t))))
+
+(ert-deftest evil-collection-unimpaired-relative-numbers-from-config ()
+  "Relative numbers that were on from the start give way to absolute ones."
+  (evil-collection-test--with-unimpaired
+    (setq-local display-line-numbers-type 'relative)
+    (display-line-numbers-mode 1)
+    (execute-kbd-macro "yor")
+    (should (eq display-line-numbers t))
+    (execute-kbd-macro "yor")
+    (should (eq display-line-numbers 'relative))))
+
+(ert-deftest evil-collection-unimpaired-relative-numbers-off-while-hidden ()
+  "Relative numbers can be turned off while no numbers are shown."
+  (evil-collection-test--with-unimpaired
+    (dolist (keys '("[or" "]on" "]or"))
+      (execute-kbd-macro keys))
+    (should-not display-line-numbers)
+    (execute-kbd-macro "[on")
+    (should (eq display-line-numbers t))))
+
+(ert-deftest evil-collection-unimpaired-cursor-line-global-mode ()
+  "The current line option can be turned off under `global-hl-line-mode'."
+  (require 'hl-line)
+  (evil-collection-test--with-unimpaired
+    (unwind-protect
+        (progn
+          (global-hl-line-mode 1)
+          (execute-kbd-macro "yoc")
+          (should-not (or hl-line-mode global-hl-line-mode))
+          (should (default-value 'global-hl-line-mode))
+          (execute-kbd-macro "yoc")
+          (should hl-line-mode))
+      (kill-local-variable 'global-hl-line-mode)
+      (global-hl-line-mode -1))))
+
+(ert-deftest evil-collection-unimpaired-wrap-restores-visual-line-mode ()
+  "Turning wrapping off and on again keeps `visual-line-mode'."
+  (evil-collection-test--with-unimpaired
+    (visual-line-mode 1)
+    (execute-kbd-macro "yow")
+    (should truncate-lines)
+    (should-not visual-line-mode)
+    (execute-kbd-macro "yow")
+    (should-not truncate-lines)
+    (should visual-line-mode)))
+
+(ert-deftest evil-collection-unimpaired-wrap-with-visual-line-mode ()
+  "Turning wrapping on can always turn on `visual-line-mode'."
+  (evil-collection-test--with-unimpaired
+    (execute-kbd-macro "[ow")
+    (should-not visual-line-mode)
+    (let ((evil-collection-unimpaired-wrap-with-visual-line-mode t))
+      ;; Already wrapping, but without `visual-line-mode'.
+      (execute-kbd-macro "[ow")
+      (should visual-line-mode)
+      (should-not truncate-lines)
+      (visual-line-mode -1)
+      (setq truncate-lines t)
+      (execute-kbd-macro "yow")
+      (should visual-line-mode)
+      (should-not truncate-lines)
+      (execute-kbd-macro "yow")
+      (should-not visual-line-mode)
+      (should truncate-lines))))
+
+(ert-deftest evil-collection-unimpaired-search-highlight ()
+  "Search highlighting is only available with the `evil-search' module."
+  (evil-collection-test--with-unimpaired
+    (let ((evil-ex-search-highlight-all t))
+      (let ((evil-search-module 'isearch))
+        (should-error (execute-kbd-macro "yoh") :type 'user-error)
+        (evil-normal-state)
+        (should evil-ex-search-highlight-all))
+      (let ((evil-search-module 'evil-search)
+            (evil-ex-search-pattern (evil-ex-make-search-pattern "t")))
+        (execute-kbd-macro "[oh")
+        (should (evil-ex-hl-active-p 'evil-ex-search))
+        (execute-kbd-macro "yoh")
+        (should-not evil-ex-search-highlight-all)
+        (should-not (evil-ex-hl-active-p 'evil-ex-search))))))
+
 ;;; evil-collection-test.el ends here

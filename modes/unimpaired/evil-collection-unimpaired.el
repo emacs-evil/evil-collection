@@ -32,6 +32,10 @@
 
 ;; Externals
 (defvar flycheck-current-errors)
+(defvar display-line-numbers-type)
+(defvar global-hl-line-mode)
+(declare-function flyspell-buffer "flyspell")
+(declare-function global-hl-line-unhighlight "hl-line")
 
 (defgroup evil-collection-unimpaired nil
   "Evil port of unimpaired for `evil-collection'."
@@ -39,6 +43,13 @@
 
 (defcustom evil-collection-unimpaired-want-repeat-mode-integration nil
   "Whether or not to enable `repeat-mode' integration."
+  :type 'boolean
+  :group 'evil-collection)
+
+(defcustom evil-collection-unimpaired-wrap-with-visual-line-mode nil
+  "Whether turning on line wrapping also turns on `visual-line-mode'.
+If nil, `visual-line-mode' is only turned on again where turning off
+wrapping had turned it off."
   :type 'boolean
   :group 'evil-collection)
 
@@ -264,6 +275,156 @@
   "q" #'evil-collection-unimpaired-next-error
   "Q" #'evil-collection-unimpaired-previous-error)
 
+;; Options, on "[o", "]o" and "yo"
+(defmacro evil-collection-unimpaired--define-option (name description state setter)
+  "Define commands to enable, disable and toggle the option NAME.
+DESCRIPTION names the option in docstrings and messages.  STATE is a
+form that is non-nil when the option is on.  SETTER is a function called
+with non-nil to turn the option on and nil to turn it off."
+  (declare (indent 2) (debug (symbolp stringp form form)))
+  (cl-flet ((command (verb)
+              (intern (format "evil-collection-unimpaired-%s-%s" verb name)))
+            (set-option (value)
+              `(let ((on ,value))
+                 (funcall ,setter on)
+                 (message "%s %s" ,description (if on "on" "off")))))
+    `(progn
+       (evil-define-command ,(command "enable") ()
+         ,(format "Turn on %s." description)
+         :repeat nil
+         ,(set-option t))
+       (evil-define-command ,(command "disable") ()
+         ,(format "Turn off %s." description)
+         :repeat nil
+         ,(set-option nil))
+       (evil-define-command ,(command "toggle") ()
+         ,(format "Toggle %s." description)
+         :repeat nil
+         ;; Evil clears the echo area once an operator has read its motion.
+         (when (evil-operator-state-p)
+           (setq evil-write-echo-area t))
+         ,(set-option `(not ,state))))))
+
+(defun evil-collection-unimpaired--mode-setter (mode)
+  "Return a function that turns the minor MODE on or off."
+  (lambda (on) (funcall mode (if on 1 -1))))
+
+(defun evil-collection-unimpaired--cursor-line-p ()
+  "Return non-nil if the current line is highlighted."
+  (or (bound-and-true-p hl-line-mode)
+      (bound-and-true-p global-hl-line-mode)))
+
+(defun evil-collection-unimpaired--set-cursor-line (on)
+  "Highlight the current line if ON."
+  (if on
+      (unless (evil-collection-unimpaired--cursor-line-p)
+        (hl-line-mode 1))
+    (hl-line-mode -1)
+    (when global-hl-line-mode
+      (setq-local global-hl-line-mode nil)
+      (global-hl-line-unhighlight))))
+
+(defvar-local evil-collection-unimpaired--absolute-numbers t
+  "Whether to show absolute line numbers when relative ones are turned off.
+Nil if turning on relative line numbers also made line numbers appear.")
+
+(defun evil-collection-unimpaired--relative-numbers-p ()
+  "Return non-nil if the current buffer shows relative line numbers."
+  (memq display-line-numbers '(relative visual)))
+
+(defun evil-collection-unimpaired--set-relative-numbers (on)
+  "Show relative line numbers if ON, else what was shown before them."
+  (let ((relative (evil-collection-unimpaired--relative-numbers-p)))
+    (cond
+     ((not on)
+      (setq-local display-line-numbers-type t)
+      (when relative
+        (display-line-numbers-mode
+         (if evil-collection-unimpaired--absolute-numbers 1 -1)))
+      (setq evil-collection-unimpaired--absolute-numbers t))
+     ((not relative)
+      (setq evil-collection-unimpaired--absolute-numbers
+            (and display-line-numbers t))
+      (setq-local display-line-numbers-type 'relative)
+      (display-line-numbers-mode 1)))))
+
+(defun evil-collection-unimpaired--set-search-highlight (on)
+  "Highlight all matches of the last search if ON."
+  (unless (evil-collection-evil-search-enabled)
+    (user-error "Search highlighting needs `evil-search-module' to be `evil-search'"))
+  (setq evil-ex-search-highlight-all on)
+  (if on
+      (when evil-ex-search-pattern
+        (evil-ex-search-activate-highlight evil-ex-search-pattern))
+    ;; The option is global, but highlights belong to a buffer.
+    (dolist (buffer (buffer-list))
+      (with-current-buffer buffer
+        (evil-ex-delete-hl 'evil-ex-search)))))
+
+(defun evil-collection-unimpaired--set-spelling (on)
+  "Check spelling if ON; in programming modes, only comments and strings."
+  (if (not on)
+      (flyspell-mode -1)
+    (if (not (derived-mode-p 'prog-mode))
+        (flyspell-mode 1)
+      (flyspell-prog-mode)
+      ;; It finds comments and strings by their faces.
+      (font-lock-ensure))
+    ;; Flyspell only checks words as point passes them.
+    (flyspell-buffer)))
+
+(defvar-local evil-collection-unimpaired--visual-line nil
+  "Whether to restore `visual-line-mode' when wrapping is turned back on.")
+
+(defun evil-collection-unimpaired--set-wrap (on)
+  "Wrap long lines if ON, else truncate them.
+See also `evil-collection-unimpaired-wrap-with-visual-line-mode'."
+  (cond
+   (on
+    (let ((visual-line (or evil-collection-unimpaired-wrap-with-visual-line-mode
+                           (and truncate-lines
+                                evil-collection-unimpaired--visual-line))))
+      (toggle-truncate-lines -1)
+      (when visual-line
+        (visual-line-mode 1))))
+   ((not truncate-lines)
+    (setq evil-collection-unimpaired--visual-line visual-line-mode)
+    ;; `visual-line-mode' would restore the old `truncate-lines' later.
+    (visual-line-mode -1)
+    (toggle-truncate-lines 1))))
+
+(evil-collection-unimpaired--define-option cursor-line "current line highlighting"
+  (evil-collection-unimpaired--cursor-line-p)
+  #'evil-collection-unimpaired--set-cursor-line)
+
+(evil-collection-unimpaired--define-option search-highlight "search highlighting"
+  evil-ex-search-highlight-all
+  #'evil-collection-unimpaired--set-search-highlight)
+
+(evil-collection-unimpaired--define-option whitespace "visible whitespace"
+  (bound-and-true-p whitespace-mode)
+  (evil-collection-unimpaired--mode-setter 'whitespace-mode))
+
+(evil-collection-unimpaired--define-option line-numbers "line numbers"
+  display-line-numbers
+  (evil-collection-unimpaired--mode-setter 'display-line-numbers-mode))
+
+(evil-collection-unimpaired--define-option relative-numbers "relative line numbers"
+  (evil-collection-unimpaired--relative-numbers-p)
+  #'evil-collection-unimpaired--set-relative-numbers)
+
+(evil-collection-unimpaired--define-option spelling "spell checking"
+  (bound-and-true-p flyspell-mode)
+  #'evil-collection-unimpaired--set-spelling)
+
+(evil-collection-unimpaired--define-option fill-column "fill column indicator"
+  (bound-and-true-p display-fill-column-indicator-mode)
+  (evil-collection-unimpaired--mode-setter 'display-fill-column-indicator-mode))
+
+(evil-collection-unimpaired--define-option wrap "line wrapping"
+  (not truncate-lines)
+  #'evil-collection-unimpaired--set-wrap)
+
 ;;;###autoload
 (defun evil-collection-unimpaired-setup ()
   "Set up unimpaired-like bindings."
@@ -288,7 +449,33 @@
     "[P" 'evil-collection-unimpaired-paste-above
     "]P" 'evil-collection-unimpaired-paste-below
     (kbd "[ SPC") 'evil-collection-unimpaired-insert-newline-above
-    (kbd "] SPC") 'evil-collection-unimpaired-insert-newline-below)
+    (kbd "] SPC") 'evil-collection-unimpaired-insert-newline-below
+    "[oc" 'evil-collection-unimpaired-enable-cursor-line
+    "[oh" 'evil-collection-unimpaired-enable-search-highlight
+    "[ol" 'evil-collection-unimpaired-enable-whitespace
+    "[on" 'evil-collection-unimpaired-enable-line-numbers
+    "[or" 'evil-collection-unimpaired-enable-relative-numbers
+    "[os" 'evil-collection-unimpaired-enable-spelling
+    "[ot" 'evil-collection-unimpaired-enable-fill-column
+    "[ow" 'evil-collection-unimpaired-enable-wrap
+    "]oc" 'evil-collection-unimpaired-disable-cursor-line
+    "]oh" 'evil-collection-unimpaired-disable-search-highlight
+    "]ol" 'evil-collection-unimpaired-disable-whitespace
+    "]on" 'evil-collection-unimpaired-disable-line-numbers
+    "]or" 'evil-collection-unimpaired-disable-relative-numbers
+    "]os" 'evil-collection-unimpaired-disable-spelling
+    "]ot" 'evil-collection-unimpaired-disable-fill-column
+    "]ow" 'evil-collection-unimpaired-disable-wrap)
+  ;; "yo"; `y' is an operator, so the rest is bound where it reads a motion.
+  (evil-collection-define-operator-key 'yank 'evil-collection-unimpaired-mode-map
+    "oc" 'evil-collection-unimpaired-toggle-cursor-line
+    "oh" 'evil-collection-unimpaired-toggle-search-highlight
+    "ol" 'evil-collection-unimpaired-toggle-whitespace
+    "on" 'evil-collection-unimpaired-toggle-line-numbers
+    "or" 'evil-collection-unimpaired-toggle-relative-numbers
+    "os" 'evil-collection-unimpaired-toggle-spelling
+    "ot" 'evil-collection-unimpaired-toggle-fill-column
+    "ow" 'evil-collection-unimpaired-toggle-wrap)
   (evil-collection-define-key 'visual 'evil-collection-unimpaired-mode-map
     "[e" 'evil-collection-unimpaired-move-text-up
     "]e" 'evil-collection-unimpaired-move-text-down
